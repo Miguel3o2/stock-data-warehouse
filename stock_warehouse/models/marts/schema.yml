@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stock_performance
+    columns:
+      - name: symbol
+        tests:
+          - not_null
+      - name: close_price
+        tests:
+          - not_null
+
+  - name: sector_summary
+    columns:
+      - name: sector
+        tests:
+          - unique
+          - not_null
+
+  - name: top_movers
+    columns:
+      - name: symbol
+        tests:
+          - unique
+          - not_null
+      - name: mover_status
+        tests:
+          - accepted_values:
+              values:
+                - TOP GAINER
+                - TOP LOSER
+                - NEUTRAL

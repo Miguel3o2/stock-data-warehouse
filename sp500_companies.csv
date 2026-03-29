@@ -1,0 +1,16 @@
+Symbol,Security,GICS Sector,GICS Sub-Industry,Headquarters
+AAPL,Apple Inc,Information Technology,Technology Hardware,Cupertino CA
+MSFT,Microsoft Corp,Information Technology,Systems Software,Redmond WA
+GOOGL,Alphabet Inc,Communication Services,Interactive Media,Mountain View CA
+AMZN,Amazon.com Inc,Consumer Discretionary,Internet Retail,Seattle WA
+NVDA,NVIDIA Corp,Information Technology,Semiconductors,Santa Clara CA
+META,Meta Platforms,Communication Services,Interactive Media,Menlo Park CA
+TSLA,Tesla Inc,Consumer Discretionary,Automobile Manufacturers,Austin TX
+JPM,JPMorgan Chase,Financials,Diversified Banks,New York NY
+JNJ,Johnson & Johnson,Health Care,Pharmaceuticals,New Brunswick NJ
+V,Visa Inc,Financials,Transaction Processing,Foster City CA
+WMT,Walmart Inc,Consumer Staples,Hypermarkets,Bentonville AR
+XOM,Exxon Mobil,Energy,Integrated Oil Gas,Spring TX
+UNH,UnitedHealth Group,Health Care,Managed Health Care,Minnetonka MN
+MA,Mastercard Inc,Financials,Transaction Processing,Purchase NY
+PG,Procter Gamble,Consumer Staples,Personal Products,Cincinnati OH
