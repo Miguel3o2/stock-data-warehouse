@@ -1,0 +1,29 @@
+[0m12:24:21.093245 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000164A4E7FE90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000164A4E7ECD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000164A4E7E990>]}
+
+
+============================== 12:24:21.097836 | 7ebcc9eb-cfa0-432e-b732-3cc45b18d3f5 ==============================
+[0m12:24:21.097836 [info ] [MainThread]: Running with dbt=1.11.7
+[0m12:24:21.098835 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'version_check': 'True', 'fail_fast': 'False', 'log_path': 'logs', 'profiles_dir': 'C:\\Users\\bbbsa\\.dbt', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'invocation_command': 'dbt init stock_warehouse', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m12:24:21.129306 [debug] [MainThread]: Starter project path: C:\Users\bbbsa\OneDrive\Desktop\New folder\test\venv311\Lib\site-packages\dbt\include\starter_project
+[0m12:24:21.184837 [info ] [MainThread]: 
+Your new dbt project "stock_warehouse" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m12:24:21.184837 [info ] [MainThread]: Setting up your profile.
+[0m12:24:47.386025 [info ] [MainThread]: Profile stock_warehouse written to C:\Users\bbbsa\.dbt\profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m12:24:47.388031 [debug] [MainThread]: Command `dbt init` succeeded at 12:24:47.388031 after 26.38 seconds
+[0m12:24:47.389047 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000164A4D6FC10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001649E4C4F50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001649E4C4DD0>]}
+[0m12:24:47.389047 [debug] [MainThread]: Flushing usage events
+[0m12:24:48.997849 [debug] [MainThread]: An error was encountered while trying to flush usage events
