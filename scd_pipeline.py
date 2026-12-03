@@ -68,7 +68,6 @@ def apply_scd2(new_df):
         symbol = new_row["symbol"]
         current = current_df[current_df["symbol"] == symbol]
 
-        # completely new company
         if current.empty:
             cur.execute("""
                 INSERT INTO dim_companies
@@ -83,7 +82,6 @@ def apply_scd2(new_df):
         else:
             current_row = current.iloc[0]
 
-            # check if anything changed
             changed = (
                 current_row["sector"]       != new_row["sector"] or
                 current_row["sub_industry"] != new_row["sub_industry"] or
@@ -91,7 +89,6 @@ def apply_scd2(new_df):
             )
 
             if changed:
-                # close the old record
                 cur.execute("""
                     UPDATE dim_companies
                     SET effective_to = %s,
@@ -99,7 +96,6 @@ def apply_scd2(new_df):
                     WHERE symbol = %s AND is_current = TRUE
                 """, (today, symbol))
 
-                # insert new current record
                 cur.execute("""
                     INSERT INTO dim_companies
                         (symbol, security, sector, sub_industry, headquarters,
@@ -115,7 +111,6 @@ def apply_scd2(new_df):
     conn.close()
     print(f"SCD2 complete — {new_records} new, {updated_records} updated")
 
-# ── RUN ───────────────────────────────────────────────
 df = pd.read_csv("sp500_companies.csv")
 df = df.rename(columns={
     "Symbol":            "symbol",
@@ -125,7 +120,6 @@ df = df.rename(columns={
     "Headquarters":      "headquarters"
 })
 
-# check if table is empty — first time load
 conn = psycopg2.connect(**DB)
 cur = conn.cursor()
 cur.execute("SELECT COUNT(*) FROM dim_companies")

@@ -17,7 +17,6 @@ SYMBOLS = [
     "WMT", "XOM", "UNH", "MA", "PG"
 ]
 
-# ── EXTRACT ──────────────────────────────────────────
 def extract_companies():
     df = pd.read_csv("sp500_companies.csv")
     print(f"Extracted {len(df)} companies from CSV")
@@ -28,7 +27,6 @@ def extract_prices(symbols, period="30d"):
     print(f"Extracted price data — shape: {data.shape}")
     return data
 
-# ── TRANSFORM ────────────────────────────────────────
 def transform_companies(df):
     df = df.rename(columns={
         "Symbol":           "symbol",
@@ -60,7 +58,6 @@ def transform_prices(data, symbols):
     print(f"Transformed {len(result)} price rows")
     return result
 
-# ── LOAD ─────────────────────────────────────────────
 def load_companies(df):
     conn = psycopg2.connect(**DB)
     cur = conn.cursor()
@@ -119,7 +116,6 @@ def load_prices(df):
     conn.close()
     print(f"Loaded {count} price rows")
 
-# ── RUN ───────────────────────────────────────────────
 companies_raw   = extract_companies()
 prices_raw      = extract_prices(SYMBOLS, period="30d")
 
@@ -129,20 +125,15 @@ prices_clean    = transform_prices(prices_raw, SYMBOLS)
 load_companies(companies_clean)
 load_prices(prices_clean)
 
-# ── RUN ───────────────────────────────────────────────
 companies_raw = extract_companies()
 companies_clean = transform_companies(companies_raw)
 load_companies(companies_clean)
 
-# incremental price loading
 latest_date = get_latest_date()
 
 if latest_date is None:
-    # first time — load 30 days
     prices_raw = extract_prices(SYMBOLS, period="30d")
 else:
-    # incremental — load only last 5 days, new ones will be inserted
-    # ON CONFLICT DO NOTHING handles any overlap
     prices_raw = extract_prices(SYMBOLS, period="5d")
     print(f"Incremental load — fetching last 5 days only")
 

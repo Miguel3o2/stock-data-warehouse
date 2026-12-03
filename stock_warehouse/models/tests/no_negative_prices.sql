@@ -1,5 +1,3 @@
--- This test FAILS if any negative prices exist
--- dbt expects 0 rows returned = test passes
 SELECT
     symbol,
     price_date,
